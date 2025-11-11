@@ -12,7 +12,6 @@ export class UpdateProductDto {
   description?: string;
 
   @IsOptional()
-  @Transform(({ value }) => typeof value === 'string' ? parseFloat(value) : value)
   @IsNumber()
   @IsPositive()
   price?: number;

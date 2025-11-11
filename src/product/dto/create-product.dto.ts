@@ -1,5 +1,4 @@
 import { IsString, IsNumber, IsDateString, MinLength, IsPositive } from 'class-validator';
-import { Transform } from 'class-transformer';
 
 export class CreateProductDto {
   @IsString()
@@ -9,7 +8,6 @@ export class CreateProductDto {
   @IsString()
   description: string;
 
-  @Transform(({ value }) => typeof value === 'string' ? parseFloat(value) : value)
   @IsNumber()
   @IsPositive()
   price: number;
